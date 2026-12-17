@@ -1,0 +1,22 @@
+{
+  "name": "turbograb-video",
+  "version": "1.2.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render TurboGrabLaunch out/turbograb-launch.mp4 --codec h264 --crf 18",
+    "still": "remotion still"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/transitions": "^4.0.549",
+    "remotion": "^4.0.549"
+  }
+}

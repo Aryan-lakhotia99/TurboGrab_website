@@ -1,26 +1,298 @@
 @import "tailwindcss";
 
+/* ============================================================
+   TURBOGRAB — Industrial Broadcast Hardware × Swiss Editorial
+   Palette: warm carbon, anodized graphite, archival bone,
+   broadcast vermilion, phosphor chartreuse.
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --carbon: #0c0c0b;
+  --graphite: #161614;
+  --hairline: #2a2a26;
+  --bone: #f2efe9;
+  --ink: #111110;
+  --vermilion: #ff4d00;
+  --phosphor: #c8ff00;
+  --paper: #f4f3ee;
+  --meta: #8e8d86;
+  --bonehair: #d5d1c7;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-carbon: var(--carbon);
+  --color-graphite: var(--graphite);
+  --color-hairline: var(--hairline);
+  --color-bone: var(--bone);
+  --color-ink: var(--ink);
+  --color-vermilion: var(--vermilion);
+  --color-phosphor: var(--phosphor);
+  --color-paper: var(--paper);
+  --color-meta: var(--meta);
+  --color-bonehair: var(--bonehair);
+
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--carbon);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--carbon);
+  color: var(--paper);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--vermilion);
+  color: var(--carbon);
+}
+
+/* --- typographic voice -------------------------------------- */
+
+.font-display {
+  font-family: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.tnum,
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* --- precision hairlines ------------------------------------- */
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+.hairline-y {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.hairline-l {
+  border-left: 1px solid var(--hairline);
+}
+.hairline-r {
+  border-right: 1px solid var(--hairline);
+}
+
+.bone-scope .hairline-t,
+.bone-scope .hairline-b,
+.bone-scope .hairline-y,
+.bone-scope .hairline-l,
+.bone-scope .hairline-r {
+  border-color: var(--bonehair);
+}
+
+/* --- keycap -------------------------------------------------- */
+
+.keycap {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--meta);
+  background: var(--graphite);
+  white-space: nowrap;
+}
+
+/* --- section label (mono eyebrow) ---------------------------- */
+
+.section-label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--meta);
+}
+
+/* --- status LED dot ------------------------------------------ */
+
+.led {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--phosphor);
+  display: inline-block;
+}
+
+/* --- spec row ------------------------------------------------- */
+
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.bone-scope .spec-row {
+  border-bottom-color: var(--bonehair);
+}
+
+/* --- film grain (SVG noise, barely-there) --------------------- */
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+
+/* --- brand logo lightning motion ------------------------------ */
+
+@keyframes tg-bolt-load {
+  0% {
+    transform: translateY(-135%);
+    opacity: 0.92;
+  }
+  72% {
+    transform: translateY(4%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes tg-bolt-hover {
+  0% {
+    transform: translateY(0%);
+  }
+  32% {
+    transform: translateY(-135%);
+  }
+  36% {
+    transform: translateY(-135%);
+  }
+  78% {
+    transform: translateY(4%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes tg-bolt-loop {
+  0%,
+  72% {
+    transform: translateY(0%);
+  }
+  81% {
+    transform: translateY(-135%);
+  }
+  83% {
+    transform: translateY(-135%);
+  }
+  94% {
+    transform: translateY(4%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes tg-dot-impact-load {
+  0%,
+  64% {
+    transform: scale(1);
+  }
+  76% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tg-dot-impact-hover {
+  0%,
+  70% {
+    transform: scale(1);
+  }
+  82% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tg-dot-impact-loop {
+  0%,
+  90%,
+  100% {
+    transform: scale(1);
+  }
+  95% {
+    transform: scale(1.12);
+  }
+}
+
+.tg-bolt-layer,
+.tg-dot-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tg-bolt-load {
+  animation: tg-bolt-load 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tg-bolt-hover {
+  animation: tg-bolt-hover 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tg-bolt-loop {
+  animation: tg-bolt-loop 3.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.tg-dot-load {
+  animation: tg-dot-impact-load 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tg-dot-hover {
+  animation: tg-dot-impact-hover 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tg-dot-loop {
+  animation: tg-dot-impact-loop 3.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* --- reduced motion ------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tg-bolt-layer,
+  .tg-dot-layer {
+    animation: none !important;
+    transform: none !important;
+  }
 }
